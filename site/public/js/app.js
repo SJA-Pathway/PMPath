@@ -204,9 +204,20 @@ function runNotes() {
 // ------------------------------------------------------------ Tabs and init
 const RUN = { board: () => renderBoard(), sprint: runSprint, roadmap: runRoadmap, notes: runNotes };
 function select(name) {
+  if (!Object.hasOwn(RUN, name)) return;
   document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tool === name)));
   document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("on", p.id === `p-${name}`));
   RUN[name]();
+}
+function demoFromHash() {
+  const match = location.hash.match(/^#demo\/(board|sprint|roadmap|notes)$/);
+  return match?.[1] || null;
+}
+function selectFromLocation() {
+  const name = demoFromHash();
+  if (!name) return;
+  select(name);
+  document.querySelector("#demo")?.scrollIntoView({ block: "start" });
 }
 function fill() {
   $("#team").value = SAMPLE.team; $("#backlog").value = SAMPLE.backlog; $("#done").value = SAMPLE.done;
@@ -214,12 +225,23 @@ function fill() {
   $("#roadmap").value = SAMPLE.roadmap;
   $("#notes").value = SAMPLE.notes; $("#mtitle").value = "Checkout weekly sync"; $("#mdate").value = "2026-12-07"; $("#mwho").value = "Amara, Jonas, Mei, Ravi";
 }
-document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => select(b.dataset.tool)));
+document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+  const name = b.dataset.tool;
+  if (!Object.hasOwn(RUN, name)) return;
+  if (location.hash !== `#demo/${name}`) history.pushState({ demo: name }, "", `#demo/${name}`);
+  select(name);
+}));
+window.addEventListener("popstate", selectFromLocation);
+window.addEventListener("hashchange", selectFromLocation);
 document.querySelectorAll("[data-run]").forEach((b) => b.addEventListener("click", () => RUN[b.dataset.run]()));
 document.querySelectorAll("[data-reset]").forEach((b) => b.addEventListener("click", () => { if (b.dataset.reset === "board") tasks = structuredClone(SAMPLE_TASKS); else fill(); RUN[b.dataset.reset](); }));
 $("#roadmap").addEventListener("input", runRoadmap);
 ["#days", "#focus", "#velocity", "#done"].forEach((id) => $(id).addEventListener("input", runSprint));
 wireBoard();
 fill();
-setTimeout(() => select("board"), 350);
+setTimeout(() => {
+  const linkedDemo = demoFromHash();
+  if (linkedDemo) selectFromLocation();
+  else select("board");
+}, 350);
 initBoard({ repo: REPO, site: "pmpath.sjapathway.com" });
