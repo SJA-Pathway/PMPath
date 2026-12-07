@@ -1,0 +1,15 @@
+{
+  "name": "pmpath",
+  "version": "0.1.0",
+  "description": "Lightweight open planning tools: sprint capacity, a dependency-aware task board, roadmaps and meeting notes.",
+  "type": "module",
+  "main": "pmpath/index.js",
+  "exports": { ".": "./pmpath/index.js" },
+  "files": ["pmpath"],
+  "scripts": {
+    "test": "node --test",
+    "site": "cd site && npm run dev"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
