@@ -1,0 +1,865 @@
+[
+  {
+    "title": "[PM-001] Show capacity per team member",
+    "body": "`capacity()` in `pmpath/sprint.js` already returns `perMember` days, but the planner never shows them. Render a small table of each person's available days under the capacity numbers so leads can spot who is stretched.\n\n**Acceptance criteria**\n- Table lists name, available days and share of the team total\n- Members with zero days are highlighted\n- Readable at 390px without horizontal scroll\n\nFeature: Sprint planning tool. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-002] Validate the focus factor input",
+    "body": "The focus % field accepts any number, so 500% produces nonsense capacity. Clamp it between 10 and 100 in the UI and throw a clear error from `capacity()` when `focus` is outside 0.1–1.\n\n**Acceptance criteria**\n- `capacity()` throws a plain-language error for out-of-range focus\n- The input shows a styled error instead of silently clamping\n- Tests for 0, 0.1, 1 and 1.5\n\nFeature: Sprint planning tool. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-003] Explain focus factor and velocity on the page",
+    "body": "New planners don't know why capacity isn't just people × days. Add a short 'How this is calculated' expander under the planner explaining availability, the three-sprint velocity average and the focus factor.\n\n**Acceptance criteria**\n- Expander uses a native details element\n- Formula shown with the sample numbers filled in\n- Copy reviewed for jargon\n\nFeature: Sprint planning tool. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[PM-004] Public holidays in capacity",
+    "body": "Teams lose days to public holidays, not just personal leave. Add an optional `holidays` count to `capacity()` that removes days for everyone, and a field in the planner.\n\n**Acceptance criteria**\n- `holidays` defaults to 0 so existing calls are unchanged\n- Holidays can't make a member's days negative\n- Unit tests for one and several holidays\n\nFeature: Sprint planning tool. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-005] Range-based commitment (low, likely, high)",
+    "body": "A single capacity number hides uncertainty. Use the minimum, average and maximum of the last velocities to produce three commitment lines, and mark which items are safe, likely or stretch.\n\n**Acceptance criteria**\n- `commit` results grouped into safe, likely and stretch\n- Planner shows the three lines on the committed list\n- Tests with a volatile velocity history\n\nFeature: Sprint planning tool. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-006] Split oversized backlog items",
+    "body": "Items bigger than half the capacity rarely finish in one sprint. Flag them in the planner with a suggestion to split, and let `commit` report them separately instead of just 'needs N pts'.\n\n**Acceptance criteria**\n- Threshold configurable, default 50% of capacity\n- Skipped reason says 'too large to fit safely, consider splitting'\n- Tests for an item at, below and above the threshold\n\nFeature: Sprint planning tool. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-007] Carry-over from the previous sprint",
+    "body": "Unfinished work from the last sprint should be planned first. Accept a list of carried-over items that are always committed before new work and shown with a 'carried' badge.\n\n**Acceptance criteria**\n- Carried items are committed even if their priority is low\n- If carried work alone exceeds capacity, the planner warns clearly\n- Tests for both cases\n\nFeature: Sprint planning tool. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-008] Burndown with scope changes",
+    "body": "Real sprints gain and lose scope. Let `burndown` accept per-day added and removed points and draw scope changes on the chart so the line doesn't lie.\n\n**Acceptance criteria**\n- `burndown(total, days, done, { added, removed })` adjusts remaining work\n- Chart marks days where scope changed\n- Tests prove the projection uses the adjusted total\n\nFeature: Sprint planning tool. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-009] Burnup chart toggle",
+    "body": "Some teams prefer burnup charts because scope changes are visible. Add a Burndown / Burnup toggle that draws completed work against a scope line.\n\n**Acceptance criteria**\n- Toggle is keyboard accessible and remembers the choice\n- Burnup shows completed and total scope lines\n- Both charts readable in dark mode\n\nFeature: Sprint planning tool. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "design"
+    ]
+  },
+  {
+    "title": "[PM-010] Working-day calendar for the burndown",
+    "body": "The chart's x-axis shows day numbers. Accept a start date and skip weekends so the axis shows real dates, matching how the team talks about the sprint.\n\n**Acceptance criteria**\n- Start date input, weekends skipped by default\n- Axis labels show short dates\n- Tests for a sprint crossing a month boundary\n\nFeature: Sprint planning tool. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-011] Probabilistic sprint forecast (Monte Carlo)",
+    "body": "Averages hide risk. Simulate thousands of sprints by sampling from past velocities and report the chance of finishing the committed scope, plus the 50th and 85th percentile outcomes.\n\n**Acceptance criteria**\n- `forecast(velocity, committed, { runs, seed })` is deterministic for a seed\n- Planner shows the probability and percentiles with a small histogram\n- Tests check the result against a known distribution\n\nFeature: Sprint planning tool. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-012] Estimate suggestions from similar past items",
+    "body": "Estimating is slow and inconsistent. Given a history of finished items with titles and points, suggest points for a new item from the most similar past items, showing which ones it compared.\n\n**Acceptance criteria**\n- Text similarity method documented (start with TF-IDF, no paid APIs needed)\n- Suggestion shows the three closest past items as evidence\n- Evaluated on a fictional history of 60 items with accuracy reported\n\nFeature: Sprint planning tool. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-013] Spot sprint risks from the backlog text",
+    "body": "Some items are riskier than their points suggest: 'migrate', 'third-party', 'unknown'. Flag risk signals in item titles and descriptions, explain each flag, and suggest a spike where it makes sense.\n\n**Acceptance criteria**\n- Rule-based signals with weights in a data file\n- Optional model-based check behind a provider interface with a fake for tests; no keys in the repo\n- Planner shows risk badges with a one-line reason\n\nFeature: Sprint planning tool. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-014] Optimal commitment with a knapsack solver",
+    "body": "Greedy priority order can leave capacity unused. Offer an alternative that maximises value within capacity while still respecting dependencies, and show the difference from the greedy plan.\n\n**Acceptance criteria**\n- Items accept an optional `value` field\n- Solver respects dependencies and runs under 100 ms for 60 items\n- Planner shows both plans side by side\n\nFeature: Sprint planning tool. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-015] Velocity trend and anomaly note",
+    "body": "A sudden velocity drop usually has a cause worth naming. Detect when the latest velocity is far outside the recent range and prompt the planner to note why before trusting the average.\n\n**Acceptance criteria**\n- Uses median absolute deviation, documented in code\n- Planner shows a gentle prompt, not an error\n- Tests for a stable and a volatile history\n\nFeature: Sprint planning tool. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-016] Import backlog from CSV",
+    "body": "People keep backlogs in spreadsheets. Let the planner accept pasted CSV with id, title, points, priority and dependencies columns as an alternative to the pipe format.\n\n**Acceptance criteria**\n- Auto-detects CSV versus pipe format\n- Quoted fields with commas work\n- Clear error naming the row and column on bad input\n\nFeature: Sprint planning tool. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-017] Multi-team capacity planning",
+    "body": "Larger programmes plan several teams at once with shared dependencies. Extend the planner to plan two or more teams and warn when one team's commitment depends on another team's left-out item.\n\n**Acceptance criteria**\n- Teams defined as separate blocks in the input\n- Cross-team dependency warnings name both teams\n- Tests for a dependency that crosses teams\n\nFeature: Sprint planning tool. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-018] Add a new task from the board",
+    "body": "The demo board only has sample cards. Add a small form above To do with title, owner and points that creates a card with the next free id.\n\n**Acceptance criteria**\n- New task appears in To do with a short pop animation\n- Empty title shows an inline error\n- Focus returns to the title field after adding\n\nFeature: Task tracker. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-019] Edit owner and points inline",
+    "body": "Changing an owner means editing code today. Let people click the owner or points on a card to edit them, with Enter to save and Escape to cancel.\n\n**Acceptance criteria**\n- Inline editing works with keyboard only\n- Health panel updates immediately\n- Escape restores the previous value\n\nFeature: Task tracker. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-020] Keyboard shortcuts for moving cards",
+    "body": "Arrow buttons work, but power users want shortcuts. When a card has focus, `[` and `]` move it left and right, with the move announced to screen readers.\n\n**Acceptance criteria**\n- Cards are focusable and show a visible focus ring\n- Shortcut moves go through `moveTask` rules\n- Live region announces success or the blocking reason\n\nFeature: Task tracker. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-021] Configurable WIP limit",
+    "body": "`health()` takes a `wipLimit` but the demo hard-codes 2. Add a small control so teams can try limits from 1 to 5 and see warnings change.\n\n**Acceptance criteria**\n- Limit control is accessible and labelled\n- Warnings and chips update live\n- Default stays 2\n\nFeature: Task tracker. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-022] Persist the board in localStorage",
+    "body": "Cards reset on reload. Save the board state in localStorage, with versioning so a future data shape change doesn't break saved boards.\n\n**Acceptance criteria**\n- State restored on reload\n- Saved data includes a schema version and is migrated or discarded safely\n- Reset board clears the saved state\n\nFeature: Task tracker. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-023] Touch drag and drop on phones",
+    "body": "HTML5 drag and drop doesn't fire on most phones, so mobile users only have arrow buttons. Add pointer-event based dragging that works with touch, with auto-scroll across the column strip.\n\n**Acceptance criteria**\n- Long-press starts a drag on touch devices\n- Columns auto-scroll near the edges\n- Desktop drag and drop still works\n\nFeature: Task tracker. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-024] Dependency graph view",
+    "body": "Dependencies are only shown as 'Blocked by' text. Add a small graph view that draws tasks as nodes and dependencies as arrows, highlighting the current critical path.\n\n**Acceptance criteria**\n- SVG graph with no external libraries\n- Critical path computed from points and highlighted\n- Clicking a node scrolls to its card\n\nFeature: Task tracker. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-025] Detect circular dependencies on the board",
+    "body": "Nothing stops T-1 depending on T-2 while T-2 depends on T-1, which blocks both forever. Detect cycles in `pmpath/tasks.js` and report them in board health.\n\n**Acceptance criteria**\n- `findCycles(tasks)` returns each cycle as a list of ids\n- Health warnings name the cycle\n- Tests for a two-task and a three-task cycle\n\nFeature: Task tracker. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-026] Swimlanes by owner",
+    "body": "Leads often want to see the board per person. Add a toggle that groups cards into horizontal lanes by owner, with an 'Unassigned' lane first.\n\n**Acceptance criteria**\n- Toggle between columns-only and swimlanes\n- Drag and drop works across lanes and columns\n- Lane headers show each person's WIP\n\nFeature: Task tracker. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-027] Cycle time and throughput stats",
+    "body": "Record when each card enters and leaves each column, then show average cycle time and weekly throughput. These numbers matter more than velocity for many teams.\n\n**Acceptance criteria**\n- Timestamps stored per status change\n- `flowStats(history)` returns cycle time and throughput, with tests\n- Stats panel explains each metric in one sentence\n\nFeature: Task tracker. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-028] Card colour labels with accessible contrast",
+    "body": "Teams like colour labels for bug, feature and chore. Add labels that pass WCAG AA contrast in both themes and never rely on colour alone.\n\n**Acceptance criteria**\n- Labels include text, not just colour\n- Contrast checked in light and dark mode\n- Filter the board by label\n\nFeature: Task tracker. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "design"
+    ]
+  },
+  {
+    "title": "[PM-029] Suggest an owner for unassigned tasks",
+    "body": "When a task has no owner, suggest one based on who finished similar tasks and who has the lowest WIP. Always a suggestion, never an automatic assignment.\n\n**Acceptance criteria**\n- Similarity uses task titles and past owners, method documented\n- Suggestion explains its reasons (similar tasks, current load)\n- Tests with a fictional history\n\nFeature: Task tracker. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-030] Break a large task into subtasks",
+    "body": "Big cards stall. Offer a 'Suggest subtasks' action that drafts 3–6 smaller tasks from the title and description using a provider interface, keeping dependencies between them.\n\n**Acceptance criteria**\n- Provider interface with a fake provider in tests; keys from env vars only\n- Drafted subtasks are editable before they are added\n- Subtasks link back to the parent card\n\nFeature: Task tracker. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-031] Real-time board sync with Supabase",
+    "body": "Teams need to see each other's moves. Sync the board through Supabase Realtime with optimistic updates and conflict handling when two people move the same card.\n\n**Acceptance criteria**\n- Changes appear for other users within a second\n- Conflicting moves resolve predictably and tell the user\n- Works offline and syncs on reconnect\n\nFeature: Task tracker. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-032] Detect stale and stuck work",
+    "body": "Cards that sit in Doing for days are a warning sign. Flag cards whose age in a column is unusual for the team, using the team's own cycle-time history rather than a fixed rule.\n\n**Acceptance criteria**\n- Threshold derived from the 85th percentile of past cycle times\n- Stuck cards get a badge and a suggested question for stand-up\n- Tests with a fictional history\n\nFeature: Task tracker. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-033] Guide: running a good stand-up with the board",
+    "body": "Write `docs/standups.md`: walking the board right to left, focusing on blocked work and WIP, and how the board's health panel supports that.\n\n**Acceptance criteria**\n- Uses the demo board as the worked example\n- Covers remote and async stand-ups\n- Linked from the board panel\n\nFeature: Task tracker. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[PM-034] Undo and redo for board moves",
+    "body": "Accidental drags are common. Keep a history of moves with undo and redo (Ctrl/Cmd+Z and Shift+Z) and toast messages with an Undo button.\n\n**Acceptance criteria**\n- History stack capped at 50 moves\n- Toast Undo restores the previous column\n- Unit tests for the history reducer\n\nFeature: Task tracker. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-035] Support half-year and month ranges",
+    "body": "`parseRoadmap` only understands quarters. Accept `H1 2027` and month ranges like `Jan-Mar 2027`, mapping them onto quarters for the layout.\n\n**Acceptance criteria**\n- H1/H2 map to two quarters\n- Month ranges round outward to whole quarters\n- Tests for each new format and an invalid month\n\nFeature: Roadmap visualizer. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-036] Download the roadmap as SVG",
+    "body": "People paste roadmaps into slides. Add an export that builds a standalone SVG of the current roadmap with fonts and colours inlined.\n\n**Acceptance criteria**\n- SVG opens correctly in a browser and a slide tool\n- Uses the current theme's colours\n- File name includes the date\n\nFeature: Roadmap visualizer. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-037] Owner and link columns",
+    "body": "Allow an optional fifth and sixth column for owner and a link to a spec. Show the owner as initials on the bar and make the bar a link when a URL is present.\n\n**Acceptance criteria**\n- Parser accepts and validates owner and URL\n- Bars with links are keyboard focusable\n- Existing four-column input still works\n\nFeature: Roadmap visualizer. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-038] Today marker on the roadmap",
+    "body": "Add a vertical line showing today's position within the current quarter, so viewers instantly see what's past and what's ahead.\n\n**Acceptance criteria**\n- Marker position computed from the real date\n- Hidden when today is outside the roadmap range\n- Visible in light and dark mode\n\nFeature: Roadmap visualizer. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "design"
+    ]
+  },
+  {
+    "title": "[PM-039] Now / Next / Later view",
+    "body": "Many product teams avoid dates entirely. Add a Now / Next / Later mode that groups items by status and position instead of quarters.\n\n**Acceptance criteria**\n- Toggle between timeline and Now / Next / Later\n- Mapping rules documented\n- Same input text drives both views\n\nFeature: Roadmap visualizer. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-040] Dependencies between roadmap items",
+    "body": "Let items reference each other with `after: <title>` and draw connectors, warning when an item starts before the one it depends on ends.\n\n**Acceptance criteria**\n- Parser supports an `after:` field\n- Connectors drawn without overlapping bar text\n- Warnings for impossible orderings, with tests\n\nFeature: Roadmap visualizer. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-041] Shareable roadmap links",
+    "body": "Encode the roadmap text in the URL (compressed) so people can share a roadmap without an account.\n\n**Acceptance criteria**\n- Text compressed and base64url encoded in the hash\n- Opening the link restores the roadmap\n- Warning when the URL would exceed common length limits\n\nFeature: Roadmap visualizer. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-042] Roadmap from a CSV export",
+    "body": "Teams often have roadmap data in spreadsheets. Accept CSV with quarter, lane, item and status columns and map common header names automatically.\n\n**Acceptance criteria**\n- Header detection is case-insensitive and tolerant of synonyms\n- Row errors reported with line numbers\n- Tests with two different header styles\n\nFeature: Roadmap visualizer. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-043] Print-friendly roadmap",
+    "body": "Roadmaps get printed for planning days. Add print styles that fit the roadmap on landscape A4 or Letter with a title and legend.\n\n**Acceptance criteria**\n- `@media print` rules for the roadmap panel\n- Dark theme prints in light colours\n- Long roadmaps scale to fit width\n\nFeature: Roadmap visualizer. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "design"
+    ]
+  },
+  {
+    "title": "[PM-044] Roadmap from a product brief",
+    "body": "Given a short product brief, draft roadmap lines in the PMPath text format for a human to edit. The output must always parse, so validate and repair it before showing it.\n\n**Acceptance criteria**\n- Provider interface with a fake in tests; no keys in the repo\n- Drafts that fail `parseRoadmap` are repaired or rejected with a reason\n- Output clearly marked as a draft\n\nFeature: Roadmap visualizer. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-045] Roadmap change summary between versions",
+    "body": "Stakeholders want to know what moved since last month. Diff two roadmap texts and summarise moved, added, dropped and slipped items in plain language.\n\n**Acceptance criteria**\n- Items matched by title with fuzzy matching for small renames\n- Summary lists slips with how many quarters they moved\n- Tests with a fictional before and after\n\nFeature: Roadmap visualizer. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-046] Interactive roadmap editing",
+    "body": "Let people drag bars to change quarters and resize them to change length, updating the text input to match so the text stays the source of truth.\n\n**Acceptance criteria**\n- Dragging and resizing update the textarea\n- Keyboard alternative for moving and resizing\n- Undo restores the previous text\n\nFeature: Roadmap visualizer. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-047] Roadmap writing guide",
+    "body": "Write `docs/roadmaps.md` on writing outcome-focused roadmap items, choosing lanes and communicating uncertainty, with the sample roadmap as the example.\n\n**Acceptance criteria**\n- Before/after examples of weak and strong items\n- Explains statuses and when to use 'at risk'\n- Linked from the roadmap panel\n\nFeature: Roadmap visualizer. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[PM-048] Flag over-committed quarters",
+    "body": "Roadmaps often pile too much into the next quarter. Compare each quarter's planned items against the team's historic delivery rate and flag quarters that are likely over-committed.\n\n**Acceptance criteria**\n- Delivery rate input or derived from 'done' items\n- Quarters flagged with expected versus planned counts\n- Method and limits documented\n\nFeature: Roadmap visualizer. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-049] More decision phrases",
+    "body": "`DECISION` in `pmpath/notes.js` recognises decided, decision, agreed, 'we will go with' and resolved. Add common phrasings such as 'final call', 'signed off', 'approved' and 'going ahead with'.\n\n**Acceptance criteria**\n- At least five new phrases with tests\n- No false positives on 'not approved yet' (test included)\n- Docs list the supported phrases\n\nFeature: Meeting notes generator. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-050] Recognise more due-date formats",
+    "body": "`DUE` handles weekdays, today, tomorrow, end of week and ISO dates. Add 'next Tuesday', 'in two weeks', '15/01' and 'Jan 15'.\n\n**Acceptance criteria**\n- New formats parsed with tests\n- Ambiguous day/month formats documented\n- Existing tests still pass\n\nFeature: Meeting notes generator. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-051] Download notes as a Markdown file",
+    "body": "Add a Download button next to Copy Markdown that saves the formatted notes as `<date>-<title>.md`.\n\n**Acceptance criteria**\n- File name is lower-case and hyphenated\n- Works when the date is empty\n- Button has a clear accessible name\n\nFeature: Meeting notes generator. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-052] Meeting templates: retro, planning, 1:1",
+    "body": "Offer starter agendas for a sprint retro, sprint planning, a 1:1 and a stakeholder review that pre-fill the notes box.\n\n**Acceptance criteria**\n- Four templates with fictional examples\n- Template picker above the notes box\n- Each template explains when to use it\n\nFeature: Meeting notes generator. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[PM-053] Owner names from the attendee list",
+    "body": "Actions like 'Mei will…' are matched by a capitalised first word, which misses lower-case names and catches words like 'Someone'. Match owners against the attendee list first, with fuzzy matching for nicknames.\n\n**Acceptance criteria**\n- Attendees drive owner detection when provided\n- Fuzzy match handles case and short forms (e.g. 'Jo' for 'Jonas' only when unambiguous)\n- Tests for false positives like 'Everyone will…'\n\nFeature: Meeting notes generator. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-054] Group notes by agenda topic",
+    "body": "Notes are listed in one block. When an agenda exists, assign each note, decision and action to the most relevant agenda item and render sections per topic.\n\n**Acceptance criteria**\n- Assignment uses keyword overlap, documented\n- Unmatched lines fall into 'Other'\n- Tests with a three-topic meeting\n\nFeature: Meeting notes generator. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-055] Export actions to the task board",
+    "body": "Action items should become tasks. Add a button that sends parsed actions to the demo board's To do column with their owners.\n\n**Acceptance criteria**\n- Each action becomes a card with owner and a link back to the meeting\n- Duplicates are not created on a second click\n- Board health updates immediately\n\nFeature: Meeting notes generator. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-056] Calendar file for follow-ups",
+    "body": "Generate an `.ics` file with a follow-up event and each dated action as a reminder, so notes turn into calendar entries.\n\n**Acceptance criteria**\n- Valid iCalendar output, tested with a parser\n- Relative dates resolved from the meeting date\n- No personal data beyond what the user typed\n\nFeature: Meeting notes generator. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-057] Detect vague action items",
+    "body": "'Look into performance' isn't an action. Flag actions without a clear verb or deliverable and suggest a sharper phrasing pattern.\n\n**Acceptance criteria**\n- Vague verbs list in a data file\n- Warnings suggest a 'verb + deliverable + date' rewrite\n- Tests for five vague and five clear actions\n\nFeature: Meeting notes generator. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-058] Summarise a transcript into notes",
+    "body": "Many meetings are recorded. Given a plain-text transcript with speaker names, produce notes in the same structure. Use a provider interface and keep every decision traceable to transcript lines.\n\n**Acceptance criteria**\n- Provider interface with a fake in tests; keys from env vars only\n- Each decision and action cites the transcript lines it came from\n- Summaries that cite missing lines are rejected\n\nFeature: Meeting notes generator. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-059] Track actions across meetings",
+    "body": "Recurring meetings repeat the same actions. Compare this week's actions with last week's and mark which were completed, carried over or dropped.\n\n**Acceptance criteria**\n- Matching by owner and fuzzy task text\n- Carried-over actions show how many meetings old they are\n- Tests with three consecutive fictional meetings\n\nFeature: Meeting notes generator. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-060] Sentiment and participation signals",
+    "body": "Facilitators want to know if a few voices dominated. From a transcript, report speaking share per person and flag strongly negative exchanges, presented carefully and privately.\n\n**Acceptance criteria**\n- Speaking share computed from transcript turns\n- Sentiment method documented with its limits\n- Clear note that results stay in the browser\n\nFeature: Meeting notes generator. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-061] Guide: meetings that end with decisions",
+    "body": "Write `docs/meeting-notes.md` explaining why decisions, owners and dates matter, how to use the generator's warnings, and a short facilitation checklist.\n\n**Acceptance criteria**\n- Includes a before/after example using fictional notes\n- Checklist of at most ten items\n- Linked from the notes panel\n\nFeature: Meeting notes generator. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[PM-062] Multilingual meeting notes",
+    "body": "Teams write notes in several languages. Support decision and action phrases in Spanish, Hindi and Arabic (including right-to-left rendering) with a pluggable phrase table.\n\n**Acceptance criteria**\n- Phrase tables per language in data files\n- Right-to-left output renders correctly\n- Tests for each language\n\nFeature: Meeting notes generator. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-063] Add JSDoc types and a type check",
+    "body": "The library is plain JavaScript with JSDoc. Add `tsconfig.json` with `checkJs` and a `npm run typecheck` script so type errors are caught without a build step.\n\n**Acceptance criteria**\n- `npm run typecheck` passes on the current code\n- Any real type bugs found are fixed\n- README mentions the command\n\nFeature: App & data. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-064] Local verify script",
+    "body": "This project verifies changes locally rather than on hosted pipelines. Add `scripts/verify.sh` that runs the tests, the type check and the site build, failing fast with a clear message.\n\n**Acceptance criteria**\n- Exits non-zero on the first failure and names the step\n- Works on macOS and Linux\n- Documented in the contributing section\n\nFeature: App & data. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-065] Export the whole workspace as JSON",
+    "body": "Let people back up their board, backlog, roadmap and notes as one JSON file and import it again later.\n\n**Acceptance criteria**\n- Export includes a schema version\n- Import validates the file and reports problems in plain language\n- Round-trip test\n\nFeature: App & data. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-066] Scaffold the Next.js app workspace",
+    "body": "The README's stack is TypeScript, React, Next.js and Supabase. Create `apps/web` with Next.js, importing the `pmpath` library, and port the sprint board as the first page.\n\n**Acceptance criteria**\n- `apps/web` runs with `npm run dev`\n- Board page uses `pmpath` functions, not copies\n- Root README explains the workspace layout\n\nFeature: App & data. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-067] Convert the library to TypeScript",
+    "body": "Move `pmpath/` to TypeScript with exported types, keeping a plain ESM build so the static site can still import it.\n\n**Acceptance criteria**\n- Type definitions exported for every public function\n- Site still works from the built output\n- All tests pass against the compiled code\n\nFeature: App & data. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-068] Supabase schema for workspaces",
+    "body": "Design tables for workspaces, members, tasks, sprints, roadmap items and meetings with row-level security so people only see their own workspaces.\n\n**Acceptance criteria**\n- SQL migrations in `supabase/migrations`\n- RLS policies with tests using the Supabase CLI locally\n- Schema diagram in the docs\n\nFeature: App & data. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-069] Sign-in with magic links",
+    "body": "Add Supabase Auth magic-link sign-in to the Next.js app, with a friendly signed-out state that still lets people try the tools locally.\n\n**Acceptance criteria**\n- Sign-in, sign-out and session refresh work\n- Signed-out users can use local-only mode\n- No keys committed; `.env.example` lists variable names only\n\nFeature: App & data. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-070] Import from a CSV task export",
+    "body": "Help teams try PMPath with their real data. Import tasks from a generic CSV export (title, status, assignee, estimate) with a column-mapping step.\n\n**Acceptance criteria**\n- Column mapping UI with sensible defaults\n- Statuses mapped onto the four board columns\n- Import preview before anything is saved\n\nFeature: App & data. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-071] Offline-first sync",
+    "body": "Planning often happens on trains and in meeting rooms with bad Wi-Fi. Store data in IndexedDB first and sync to Supabase in the background with conflict resolution.\n\n**Acceptance criteria**\n- App fully usable offline\n- Sync resolves conflicts with a documented strategy\n- Tests for an edit made on two devices while offline\n\nFeature: App & data. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-072] Role-based permissions",
+    "body": "Workspaces need viewers, editors and admins. Enforce roles in both the UI and the database policies, and audit permission changes.\n\n**Acceptance criteria**\n- Roles enforced by RLS, not just hidden buttons\n- Audit table records who changed which role\n- Tests for each role's allowed actions\n\nFeature: App & data. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-073] Weekly status report generator",
+    "body": "Combine board movement, burndown and meeting decisions from the past week into a draft status report for stakeholders. Facts come from data; wording can use an optional provider.\n\n**Acceptance criteria**\n- Report sections: progress, risks, decisions, next week\n- Every number in the report traceable to stored data\n- Provider optional, with a fake in tests\n\nFeature: App & data. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-074] Public read-only share pages",
+    "body": "Let a workspace share a read-only roadmap or sprint page with a secret link that can be revoked.\n\n**Acceptance criteria**\n- Share links are unguessable and revocable\n- Shared pages render without sign-in and expose no other data\n- Tests for revoked and expired links\n\nFeature: App & data. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-075] Webhook events for task changes",
+    "body": "Teams want PMPath to notify chat tools. Emit signed webhook events when tasks change status, with retries and a delivery log.\n\n**Acceptance criteria**\n- HMAC-signed payloads with a documented format\n- Retries with backoff and a visible delivery log\n- Example receiver in `examples/`\n\nFeature: App & data. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-076] Natural-language quick add",
+    "body": "Typing 'Jonas: build checkout API, 8 pts, after design' should create a task with owner, points and a dependency. Parse rule-based first, with an optional model fallback.\n\n**Acceptance criteria**\n- Rule-based parser handles owner, points, dependency and due date\n- Optional provider for harder sentences, with a fake in tests\n- Preview before the task is created\n\nFeature: App & data. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-077] Write the architecture overview",
+    "body": "Add `docs/architecture.md` describing the library, the static site, and the planned Next.js + Supabase app, with a simple diagram.\n\n**Acceptance criteria**\n- Explains why the library has no dependencies\n- Shows how the site imports the library\n- Lists the planned app modules\n\nFeature: App & data. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[PM-078] Deep links to each demo tool",
+    "body": "Make `#demo/roadmap` and similar hashes open the matching tab so people can share a specific tool.\n\n**Acceptance criteria**\n- Hash updates when a tab changes\n- Loading a hash selects the tab and scrolls to the demo\n- Back button restores the previous tab\n\nFeature: Site, templates & community. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-079] Arrow-key navigation for demo tabs",
+    "body": "The demo tabs use `role=\"tab\"` but only respond to clicks. Implement the WAI-ARIA tabs pattern with arrow keys, Home and End.\n\n**Acceptance criteria**\n- Roving tabindex on tab buttons\n- Focus and selection follow the pattern\n- Tested with keyboard in two browsers\n\nFeature: Site, templates & community. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-080] Illustrated empty board columns",
+    "body": "Empty columns show plain 'Drop a card here' text. Add a small self-made SVG illustration that fits the paper-and-gold style in both themes.\n\n**Acceptance criteria**\n- SVG under 3 KB, no third-party artwork\n- Looks right in light and dark mode\n- No layout shift when a column empties\n\nFeature: Site, templates & community. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "design"
+    ]
+  },
+  {
+    "title": "[PM-081] PM glossary",
+    "body": "Add a glossary of terms used on the site: velocity, focus factor, WIP, cycle time, burndown, critical path and more.\n\n**Acceptance criteria**\n- At least 25 terms with one-sentence definitions\n- Each term has an anchor link\n- Linked from the footer\n\nFeature: Site, templates & community. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[PM-082] Task board filters in the URL",
+    "body": "Filters on the task board reset on reload. Store track, feature, level, status and search in the query string so filtered views can be shared.\n\n**Acceptance criteria**\n- URL updates without flooding history\n- Loading a URL restores the filters\n- Invalid values fall back to defaults\n\nFeature: Site, templates & community. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-083] Unit tests for the site's board module",
+    "body": "`site/public/js/board.js` filters and renders tasks without tests. Extract the pure filtering and markdown helpers and test them with `node --test`.\n\n**Acceptance criteria**\n- Filtering covered for each filter and search\n- Markdown helper escapes HTML\n- Tests run with `npm test`\n\nFeature: Site, templates & community. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-084] Playwright smoke tests for the live site",
+    "body": "Add E2E tests that open the site, move a card, plan a sprint, render a roadmap and format notes, in light and dark mode at 390px and desktop.\n\n**Acceptance criteria**\n- Tests run locally against `wrangler dev`\n- Assert no horizontal scroll at 390px\n- Assert no console errors\n\nFeature: Site, templates & community. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-085] Contributor spotlight from data",
+    "body": "Celebrate monthly challenge finishers with a section rendered from `data/spotlight.json`, shown only with each person's consent.\n\n**Acceptance criteria**\n- Empty state when nobody is listed\n- Consent note in the data file\n- Avatars lazy-loaded\n\nFeature: Site, templates & community. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "content"
+    ]
+  },
+  {
+    "title": "[PM-086] Motion polish for the burndown",
+    "body": "The burndown line draws in, but scope and projection lines pop. Animate them in sequence and keep everything off under reduced motion.\n\n**Acceptance criteria**\n- Sequence: grid, ideal, actual, projection\n- Total under 1.5 seconds\n- No animation with prefers-reduced-motion\n\nFeature: Site, templates & community. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "design"
+    ]
+  },
+  {
+    "title": "[PM-087] Write a 'first contribution' walkthrough",
+    "body": "A step-by-step `CONTRIBUTING.md` that takes a newcomer from fork to merged PR using a real good first issue as the example.\n\n**Acceptance criteria**\n- Covers branch naming, running tests and opening a PR\n- Explains how to mark a task done in tasks.json\n- Links to Discord for help\n\nFeature: Site, templates & community. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[PM-088] Offline support for the demo",
+    "body": "Add a service worker that caches the site shell, library and task board so the tools work on a plane.\n\n**Acceptance criteria**\n- Demo works offline after the first visit\n- New deploys picked up on the next visit\n- Update strategy documented\n\nFeature: Site, templates & community. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-089] Natural-language search on the task board",
+    "body": "Searching 'easy roadmap tasks' should find good first issues in the roadmap feature. Parse simple intents before keyword matching.\n\n**Acceptance criteria**\n- Intent words mapped to filters, shown as removable chips\n- Falls back to keyword search\n- Tests for ten example queries\n\nFeature: Site, templates & community. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-090] Embeddable widgets",
+    "body": "Let course authors embed the burndown or roadmap tool in an iframe with preset data, for lessons about agile planning.\n\n**Acceptance criteria**\n- `/embed/roadmap?data=...` style routes\n- Follows the parent's theme when passed\n- Responsive inside the iframe\n\nFeature: Site, templates & community. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "design"
+    ]
+  },
+  {
+    "title": "[PM-091] Sprint goal and goal check",
+    "body": "Scrum teams commit to a goal, not just a pile of items. Add a sprint goal field, let items be tagged as goal-critical, and warn when goal-critical items are left out of the commitment.\n\n**Acceptance criteria**\n- Goal text shown above the committed list\n- Warning names goal-critical items that didn't fit\n- Tests for `commit` with goal-critical items\n\nFeature: Sprint planning tool. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-092] Retro themes from sprint data",
+    "body": "Before a retro, surface patterns from the sprint: items that bounced back from Review, late scope additions, and days with no progress. Offer them as discussion prompts, not conclusions.\n\n**Acceptance criteria**\n- Signals computed from board history and burndown data\n- Each prompt links to the evidence\n- Optional wording provider behind an interface with a fake in tests\n\nFeature: Sprint planning tool. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-093] Compact and comfortable card density",
+    "body": "Large boards need denser cards. Add a density toggle that shrinks padding and hides secondary details while keeping tap targets at least 44px.\n\n**Acceptance criteria**\n- Two densities with a remembered preference\n- Tap targets stay 44px or larger\n- Checked at 390px and desktop\n\nFeature: Task tracker. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "design"
+    ]
+  },
+  {
+    "title": "[PM-094] Board metrics export for analysis",
+    "body": "Coaches want raw flow data. Export status-change history as CSV and JSON with a documented schema so teams can analyse it in a spreadsheet or notebook.\n\n**Acceptance criteria**\n- Documented schema with field descriptions\n- CSV and JSON exports contain the same rows\n- Tests for an empty board and a busy one\n\nFeature: Task tracker. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-095] Lint roadmap items for outcomes",
+    "body": "Roadmap items like 'Refactor DB' describe output, not outcomes. Flag items that lack a user or business outcome and suggest a rewrite pattern.\n\n**Acceptance criteria**\n- Heuristics for output-only wording in a data file\n- Suggestions shown inline under the roadmap\n- Tests for ten example items\n\nFeature: Roadmap visualizer. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-096] Roadmap themes and swimlane colours",
+    "body": "Larger roadmaps need visual grouping. Let lanes have a colour drawn from an accessible palette that works in both themes, without breaking the single-accent look elsewhere on the site.\n\n**Acceptance criteria**\n- Palette of six lane tints that pass contrast with bar text\n- Lane colour configurable in the text format\n- Legend and exports use the same colours\n\nFeature: Roadmap visualizer. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "design"
+    ]
+  },
+  {
+    "title": "[PM-097] Decision log across meetings",
+    "body": "Decisions get lost in old notes. Keep a searchable decision log in localStorage with the meeting title and date, and let people mark decisions as reversed.\n\n**Acceptance criteria**\n- Decisions saved when notes are formatted\n- Search by text and filter by date\n- Reversed decisions keep their history\n\nFeature: Meeting notes generator. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-098] Agenda suggestions from open items",
+    "body": "Draft next week's agenda from unresolved questions, overdue actions and at-risk roadmap items, ordered by urgency.\n\n**Acceptance criteria**\n- Inputs come from stored notes, board and roadmap data\n- Each agenda item says why it was suggested\n- Deterministic ordering, with tests\n\nFeature: Meeting notes generator. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[PM-099] Accessibility audit of the demo tools",
+    "body": "Run an accessibility pass over the four demo tools: focus order, labels, live regions and drag-and-drop alternatives, then fix what you find.\n\n**Acceptance criteria**\n- axe-core reports no serious issues\n- Keyboard-only walkthrough documented\n- Screen reader announcements checked for board moves\n\nFeature: App & data. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[PM-100] Performance budget for the site",
+    "body": "Keep the site fast as it grows. Set budgets for JS, CSS and image weight, measure them in the local verify script and fix anything over budget.\n\n**Acceptance criteria**\n- Budget file with limits for each asset type\n- Verify script fails when a budget is exceeded\n- Current numbers recorded in the README\n\nFeature: Site, templates & community. Claim it on the board: https://pmpath.sjapathway.com/#tasks",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  }
+]
