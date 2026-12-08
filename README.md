@@ -58,6 +58,7 @@ toMarkdown(parseNotes(rawNotes));          // agenda, decisions, actions, questi
 | `tasks.json` | The task board: 100 open tasks, the source of truth for what to work on |
 | `issues.json` | The same tasks formatted as GitHub issues |
 | `site/` | The live site (static assets on Cloudflare Workers) |
+| `docs/architecture.md` | Current architecture, build flow, and planned application modules |
 
 ## How the site and task board work
 
